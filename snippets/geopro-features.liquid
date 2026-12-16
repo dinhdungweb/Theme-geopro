@@ -1,0 +1,59 @@
+<section id="features" class="gp-features gp-section">
+  <div class="gp-wrap">
+    <div class="gp-info" data-reveal>
+      <h2>Control who visits and where they go</h2>
+      <div>
+        {% render 'geopro-icon', icon: 'target' %}
+        <h3>Target the right visitors</h3>
+        <p>Match a country, region, city or Shopify Market. Allow, redirect or block specific IP addresses and CIDR ranges.</p>
+      </div>
+      <div>
+        {% render 'geopro-icon', icon: 'calendar' %}
+        <h3>Schedule and prioritize rules</h3>
+        <p>Choose specific pages, set start and end times, and decide which rule takes priority when audiences overlap.</p>
+      </div>
+      <div>
+        {% render 'geopro-icon', icon: 'block' %}
+        <h3>Protect your store and checkout</h3>
+        <p>Check IP reputation for high-risk VPN, proxy, Tor, bot and hosting traffic. Apply eligible location rules at checkout and review flagged orders before fulfillment.</p>
+      </div>
+      <div>
+        {% render 'geopro-icon', icon: 'chart' %}
+        <h3>Understand visitor activity</h3>
+        <p>Track redirects, popup views and blocks by location. Open visitor logs to investigate individual rule matches.</p>
+      </div>
+    </div>
+    <div class="gp-dashboard" data-reveal>
+      <div class="gp-report gp-glass">
+        <div class="gp-report-header"><h3>Visitor activity</h3><small>Sample data</small></div>
+        <div class="gp-filters" role="group" aria-label="Activity type">
+          <button aria-pressed="true" data-metric="redirect">Redirects</button>
+          <button aria-pressed="false" data-metric="popup">Popups</button>
+          <button aria-pressed="false" data-metric="block">Blocks</button>
+        </div>
+        <div class="gp-total"><strong aria-live="polite">1,284</strong> Last 7 days</div>
+        <div class="gp-plot" role="group" aria-label="Daily activity">
+          <svg viewBox="0 0 400 125" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="gp-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="currentColor" stop-opacity=".35"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path class="gp-area" fill="url(#gp-fill)"/>
+            <path class="gp-line" stroke="currentColor" stroke-linecap="round" stroke-width="3" fill="none"/>
+          </svg>
+          {% assign days = 'Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday' | split: ',' %}
+          {% for day in days %}
+            <button type="button" class="gp-point" data-day="{{ day }}" aria-label="{{ day }}"></button>
+          {% endfor %}
+        </div>
+        <div class="gp-axis" aria-hidden="true">
+          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+        </div>
+        <div class="gp-row">{% render 'geopro-icon', icon: 'us' %}United States <b>642</b></div>
+        <div class="gp-row">{% render 'geopro-icon', icon: 'jp' %}Japan <b>428</b></div>
+        <div class="gp-row">{% render 'geopro-icon', icon: 'de' %}Germany <b>214</b></div>
+      </div>
+    </div>
+  </div>
+</section>

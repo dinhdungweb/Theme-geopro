@@ -1,0 +1,173 @@
+{%- liquid
+  assign app_url = section.settings.app_url | default: 'https://apps.shopify.com/geo-redirect-country-block'
+  assign actions = 'redirect,popup,block' | split: ','
+  assign countries = 'United States,Japan,Germany' | split: ','
+  assign flags = 'us,jp,de' | split: ','
+  assign labels = 'Auto redirect,Show popup,Access blocked' | split: ','
+  assign titles = 'Auto redirect,Redirect popup,Block access' | split: ','
+  assign links = 'redirect_link,popup_link,block_link' | split: ','
+  assign demo_handles = 'auto-redirect,popup,country-block' | split: ','
+-%}
+{%- capture install -%}
+  <a class="gp-btn gp-primary" href="{{ app_url | escape }}">Install for free {% render 'geopro-icon', icon: 'up' %}</a>
+{%- endcapture -%}
+<geopro-home id="gp-top" class="gp">
+  <div class="gp-sky">
+    <img class="gp-clouds" src="{{ 'geopro-sky.webp' | asset_url }}" width="1935" height="812" alt="" fetchpriority="high">
+    <header class="gp-nav gp-wrap gp-glass">
+      <a class="gp-brand" href="#gp-top">{% render 'geopro-icon', icon: 'brand', position: 'top' %}GeoPro</a>
+      <button type="button" class="gp-toggle" aria-label="Menu" aria-expanded="false" aria-controls="gp-links">
+        {% render 'geopro-icon', icon: 'menu' %}{% render 'geopro-icon', icon: 'close' %}
+      </button>
+      <nav id="gp-links" aria-label="Main">
+        <a href="#demos">Demos</a>
+        <a href="#features">Features</a>
+        <a href="#setup">How it works</a>
+        <a href="{{ app_url | escape }}#adp-pricing">Pricing</a>
+        {% if section.blocks.size > 0 %}<a href="#faq">FAQ</a>{% endif %}
+      </nav>
+      <a class="gp-btn gp-dark" href="{{ app_url | escape }}">Install app {% render 'geopro-icon', icon: 'up' %}</a>
+    </header>
+    <div class="gp-hero gp-wrap">
+      <div class="gp-intro">
+        <a class="gp-badge gp-glass" href="{{ app_url | escape }}">{% render 'geopro-icon', icon: 'bag' %} Built for Shopify</a>
+        <h1>{{ section.settings.headline | escape }}<br><span>{{ section.settings.accent | escape }}</span></h1>
+        <p>{{ section.settings.description | escape }}</p>
+        <div class="gp-buttons">
+          {{ install }}
+          <a class="gp-btn gp-glass" href="#demos">{% render 'geopro-icon', icon: 'play' %}Try demos</a>
+        </div>
+        <div class="gp-perks">
+          <span>{% render 'geopro-icon', icon: 'check' %}Free plan available</span>
+          <span>{% render 'geopro-icon', icon: 'check' %}No code required</span>
+        </div>
+      </div>
+      <div class="gp-world" role="group" aria-label="Preview a visitor experience">
+        <img class="gp-earth" src="{{ 'geopro-globe.webp' | asset_url }}" width="1254" height="1254" alt="" fetchpriority="high">
+        <svg class="gp-routes" viewBox="0 0 1000 1000" aria-hidden="true">
+          <path d="M164 617Q210 294 454 282Q598 203 821 368Q479 357 506 742Q395 777 164 617Z"/>
+          <circle cx="454" cy="282" r="10"/><circle cx="821" cy="368" r="10"/><circle cx="164" cy="617" r="10"/><circle cx="506" cy="742" r="10"/><circle cx="642" cy="476" r="10"/>
+        </svg>
+        {% for action in actions %}
+          {%- assign i = forloop.index0 -%}
+          <a class="gp-pin gp-{{ action }}" href="#gp-{{ action }}" data-demo="{{ action }}">
+            <span class="gp-glass">
+              {% render 'geopro-icon', icon: flags[i] %}
+              <span>{{ countries[i] }}<small>{% render 'geopro-icon', icon: action %}{{ labels[i] }}</small></span>
+            </span>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <section class="gp-demos gp-wrap" id="demos" aria-labelledby="gp-demos-title">
+    <h2 id="gp-demos-title">{{ section.settings.demos_title | escape }}</h2>
+    <div class="gp-three">
+      {% for action in actions %}
+        {%- liquid
+          assign i = forloop.index0
+          assign link_key = links[i]
+          assign demo_handle = demo_handles[i]
+          assign fallback = routes.root_url | append: '/pages/' | replace: '//', '/' | append: demo_handle
+          assign demo_url = section.settings[link_key] | default: pages[demo_handle].url | default: fallback
+        -%}
+        <article id="gp-{{ action }}" class="gp-card gp-{{ action }}" data-reveal>
+          <div class="gp-tile">{% render 'geopro-icon', icon: action %}</div>
+          <h3>{{ titles[i] }}</h3>
+          <p>
+            {% case action %}
+              {% when 'redirect' %}Send shoppers straight to their regional store or a specific URL based on where they visit from.
+              {% when 'popup' %}Suggest a local store with a branded popup or banner. Let shoppers switch or stay.
+              {% when 'block' %}Restrict access by location or IP and explain why with a custom access-denied page.
+            {% endcase %}
+          </p>
+          <a class="gp-link" data-demo="{{ action }}" href="{{ demo_url | escape }}" aria-label="Try demo for {{ titles[i] | downcase }}">
+            Try demo {% render 'geopro-icon', icon: 'next' %}
+          </a>
+        </article>
+        {% render 'geopro-demo', action: action, title: titles[i], country: countries[i], flag: flags[i], url: demo_url %}
+      {% endfor %}
+    </div>
+  </section>
+
+  {% render 'geopro-features' %}
+
+  <section id="setup" class="gp-wrap gp-section">
+    <h2>How it works</h2>
+    <div class="gp-three gp-steps">
+      <div data-reveal>
+        <span>01</span><h3>Enable GeoPro</h3>
+        <p>Install GeoPro from the Shopify App Store. Turn on the app embed in your theme and save.</p>
+      </div>
+      <div data-reveal>
+        <span>02</span><h3>Create a rule</h3>
+        <p>Pick a location, Market or IP. Choose an action, set the destination or message, then activate the rule.</p>
+      </div>
+      <div data-reveal>
+        <span>03</span><h3>Check the results</h3>
+        <p>Test the experience in a private window. Use visitor logs to see which rule matched and adjust its priority.</p>
+      </div>
+    </div>
+  </section>
+
+  {% if section.blocks.size > 0 %}
+    <section class="gp-wrap gp-section gp-faq" id="faq">
+      <div>
+        <h2>Frequently asked questions</h2>
+        <a class="gp-link" href="mailto:{{ section.settings.support_email | escape }}">Contact support {% render 'geopro-icon', icon: 'up' %}</a>
+      </div>
+      <div>
+        {% for block in section.blocks %}
+          <details {{ block.shopify_attributes }}>
+            <summary>{{ block.settings.question | escape }} {% render 'geopro-icon', icon: 'plus' %}</summary>
+            <p>{{ block.settings.answer | escape | newline_to_br }}</p>
+          </details>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+  <div class="gp-bottom">
+    <img class="gp-clouds" src="{{ 'geopro-sky.webp' | asset_url }}" width="1935" height="812" alt="" loading="lazy">
+    <section class="gp-wrap gp-cta">
+      <h2>Give every shopper a local welcome.</h2>
+      <div class="gp-buttons">{{ install }}<a class="gp-btn gp-glass" href="{{ app_url | escape }}#adp-pricing">Compare plans</a></div>
+    </section>
+    <footer class="gp-wrap">
+      <a class="gp-brand" href="#gp-top">{% render 'geopro-icon', icon: 'brand', position: 'bottom' %}GeoPro</a>
+      <small>© {{ 'now' | date: '%Y' }} Bluepeaks Studio</small>
+      <a href="https://geopro.bluepeaks.top/privacy">Privacy policy</a>
+      <a href="mailto:{{ section.settings.support_email | escape }}">Support</a>
+      <a href="{{ app_url | escape }}">Shopify App Store {% render 'geopro-icon', icon: 'up' %}</a>
+    </footer>
+  </div>
+</geopro-home>
+
+{% schema %}
+{
+  "name": "GeoPro home",
+  "limit": 1,
+  "enabled_on": { "templates": ["index"] },
+  "settings": [
+    { "type": "text", "id": "headline", "label": "Headline", "default": "Global reach." },
+    { "type": "text", "id": "accent", "label": "Highlighted line", "default": "Local control." },
+    { "type": "textarea", "id": "description", "label": "Introduction", "default": "GeoPro redirects shoppers to their local Shopify store, shows regional popups, and blocks unwanted traffic by country or IP." },
+    { "type": "url", "id": "app_url", "label": "Shopify App Store listing" },
+    { "type": "text", "id": "support_email", "label": "Support email", "default": "support@bluepeaks.top" },
+    { "type": "text", "id": "demos_title", "label": "Demo heading", "default": "See GeoPro in action" },
+    { "type": "url", "id": "redirect_link", "label": "Auto redirect demo" },
+    { "type": "url", "id": "popup_link", "label": "Popup demo" },
+    { "type": "url", "id": "block_link", "label": "Block access demo" }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "FAQ",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "How do I get started?" },
+        { "type": "textarea", "id": "answer", "label": "Answer", "default": "Install GeoPro and enable the app embed in your theme." }
+      ]
+    }
+  ]
+}
+{% endschema %}

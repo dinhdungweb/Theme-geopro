@@ -1,0 +1,52 @@
+<dialog class="gp-modal gp-{{ action }}" id="gp-preview-{{ action }}" aria-labelledby="gp-title-{{ action }}">
+  <form method="dialog">
+    <h3 id="gp-title-{{ action }}">{{ title }}</h3>
+    <button aria-label="Close preview" autofocus>{% render 'geopro-icon', icon: 'close' %}</button>
+  </form>
+  <div class="gp-demo-frame">
+    <div class="gp-visitor">{% render 'geopro-icon', icon: flag %} Simulated visit from {{ country }}</div>
+    <div class="gp-screen" aria-live="polite">
+      <div data-step="initial">
+        {% render 'geopro-icon', icon: action %}
+        {% case action %}
+          {% when 'redirect' %}
+            <strong>Opening the US store…</strong>
+            <p>example.com {% render 'geopro-icon', icon: 'next' %} us.example.com</p>
+            <div class="gp-progress"></div>
+          {% when 'popup' %}
+            <strong>Shopping from Japan?</strong>
+            <p>Switch to our Japan store to see local prices and delivery options.</p>
+            <button class="gp-btn gp-primary" data-choice="switch">Go to Japan store</button>
+            <button class="gp-link" data-choice="stay">Stay here</button>
+          {% when 'block' %}
+            <strong>Store unavailable in your region</strong>
+            <p>We don’t ship to Germany yet. Please contact our team if you think this is a mistake.</p>
+        {% endcase %}
+      </div>
+      {% unless action == 'block' %}
+        <div data-step="switch" hidden>
+          {% render 'geopro-icon', icon: 'check' %}
+          {% if action == 'redirect' %}
+            <strong>Welcome to the US store</strong><p>us.example.com · USD</p>
+          {% else %}
+            <strong>Welcome to the Japan store</strong><p>jp.example.com · JPY</p>
+          {% endif %}
+        </div>
+      {% endunless %}
+      {% if action == 'popup' %}
+        <div data-step="stay" hidden>
+          {% render 'geopro-icon', icon: 'check' %}
+          <strong>You stayed on the global store</strong><p>example.com</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+  <div class="gp-demo-actions">
+    {% if action == 'block' %}
+      <span>Example country rule</span>
+    {% else %}
+      <button class="gp-link" data-choice="initial">Replay</button>
+    {% endif %}
+    <a href="{{ url | escape }}" class="gp-link" target="_blank" rel="noopener">Open demo page {% render 'geopro-icon', icon: 'up' %}</a>
+  </div>
+</dialog>

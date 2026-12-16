@@ -1,0 +1,50 @@
+{%- case icon -%}
+  {%- when 'brand' -%}
+    <svg class="gp-mark" viewBox="0 0 48 48" aria-hidden="true">
+      <defs>
+        <linearGradient id="gp-ink-{{ position }}" x1="0" y1="0" x2=".8" y2="1">
+          <stop stop-color="#50c8ff"/><stop offset=".52" stop-color="#1573ff"/><stop offset="1" stop-color="#1637e0"/>
+        </linearGradient>
+      </defs>
+      <g fill="url(#gp-ink-{{ position }})">
+        <path fill-rule="evenodd" d="M24 1.6A17 17 0 0 0 7 18.5c0 7.2 5.6 15.1 15.4 27a2.1 2.1 0 0 0 3.2 0C35.4 33.6 41 25.7 41 18.5A17 17 0 0 0 24 1.6Zm0 9a7.9 7.9 0 1 1 0 15.8 7.9 7.9 0 1 1 0-15.8Z"/>
+        <path d="M7 23C-1 31 6 34 24 26c12-5 21-14 15-15 14-2 4 12-13 20C3 41-6 35 7 23Z" stroke="#eef8ff" stroke-width="1.6" paint-order="stroke"/>
+      </g>
+    </svg>
+  {%- when 'bag' -%}
+    <svg viewBox="0 0 24 27" fill="none" aria-hidden="true">
+      <path stroke="#79a232" stroke-width="1.45" d="M5.9 9C6.4.5 14.4-3 14 6.5M9 8c.8-6.8 6.4-8.4 7.1-2.7"/>
+      <path fill="#88ba3d" d="M3 7.7 16.3 3.5 19 6l2.8.3L24 24.8l-7 1.8L.5 23Z"/>
+      <path fill="#5d8d28" d="m16.3 3.5.7 23.1 7-1.8-2.2-18.5L19 6Z"/>
+      <path fill="#fff" d="M13 9c-5-1.2-9.5 4.1-5.5 7.3 3.6 2.5 1.2 4-1.9 1.7l-.7 2.6c5.2 4.1 10.1-2.2 5.3-5.8-3.1-2.1-.3-3.7 2-2.9Z"/>
+    </svg>
+  {%- when 'us' -%}
+    <svg class="gp-flag" viewBox="0 0 39 39" aria-hidden="true">
+      <path fill="#fff" d="M0 0h39v39H0z"/>
+      <path stroke="#e73247" stroke-width="3" d="M0 1.5h39M0 7.5h39M0 13.5h39M0 19.5h39M0 25.5h39M0 31.5h39M0 37.5h39"/>
+      <path fill="#204197" d="M0 0h21v21H0z"/>
+      <path stroke="#fff" stroke-width="1.65" stroke-linecap="round" stroke-dasharray=".1 4.4" d="M4 3h16M2 6.7h18M4 10.4h16M2 14.1h18M4 17.8h16"/>
+    </svg>
+  {%- when 'jp' -%}
+    <svg class="gp-flag" viewBox="0 0 40 40" aria-hidden="true"><path fill="white" d="M0 0h40v40H0z"/><circle cx="20" cy="20" r="10.7" fill="#e2173f"/></svg>
+  {%- when 'de' -%}
+    <svg class="gp-flag" viewBox="0 0 36 36" aria-hidden="true"><path fill="#171719" d="M0 0h36v12H0z"/><path fill="#ed2634" d="M0 12h36v12H0z"/><path fill="#ffc928" d="M0 24h36v12H0z"/></svg>
+  {%- else -%}
+    <svg class="gp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      {%- case icon -%}
+        {%- when 'up' -%}<path d="M5 19 19 5M5 5h14v14"/>
+        {%- when 'next' -%}<path d="M3 12h17m-7-7 7 7-7 7"/>
+        {%- when 'play' -%}<path fill="currentColor" stroke-width="2.6" d="m6.5 4 13 8-13 8z"/>
+        {%- when 'check' -%}<path stroke-width="2.6" d="m4 12 5 5L20 6"/>
+        {%- when 'redirect' -%}<path d="m15 3 6 6-6 6M21 9H9a6 6 0 0 0-6 6v5"/>
+        {%- when 'popup' -%}<rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M6 6.5h.1M9 6.5h.1M9 14.5h6"/>
+        {%- when 'block' -%}<path d="M12 2c-3 2-6 3-9 3.6C3 15 5.2 19 12 22c6.8-3 9-7 9-16.4C18 5 15 4 12 2Z"/><path d="m9.5 9.5 5 5m0-5-5 5"/>
+        {%- when 'target' -%}<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/>
+        {%- when 'calendar' -%}<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/>
+        {%- when 'chart' -%}<path d="M4 19v-6m8 6V4m8 15V8" stroke-width="3"/>
+        {%- when 'menu' -%}<path d="M3 8h18M3 16h18"/>
+        {%- when 'close' -%}<path d="m5 5 14 14M5 19 19 5"/>
+        {%- when 'plus' -%}<path d="M4 12h16M12 4v16"/>
+      {%- endcase -%}
+    </svg>
+{%- endcase -%}
